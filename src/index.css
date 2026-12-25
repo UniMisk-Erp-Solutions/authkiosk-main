@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Nature-inspired color palette */
+    --background: 42 47% 96%;
+    --foreground: 140 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 140 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 140 30% 12%;
+
+    /* Deep forest green */
+    --primary: 145 63% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Earthy brown/amber */
+    --secondary: 28 80% 52%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 42 30% 88%;
+    --muted-foreground: 140 20% 40%;
+
+    /* Fresh leaf green */
+    --accent: 142 76% 36%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 140 20% 85%;
+    --input: 140 20% 85%;
+    --ring: 145 63% 25%;
+
+    --radius: 1rem;
+
+    /* Custom gradients */
+    --gradient-forest: linear-gradient(135deg, hsl(145, 63%, 25%) 0%, hsl(142, 76%, 36%) 100%);
+    --gradient-earth: linear-gradient(135deg, hsl(28, 80%, 52%) 0%, hsl(38, 90%, 55%) 100%);
+    --gradient-nature: linear-gradient(180deg, hsl(42, 47%, 96%) 0%, hsl(142, 30%, 92%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px rgba(34, 139, 34, 0.1);
+    --shadow-medium: 0 8px 30px rgba(34, 139, 34, 0.15);
+    
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer components {
+  .gradient-forest {
+    background: var(--gradient-forest);
+  }
+  
+  .gradient-earth {
+    background: var(--gradient-earth);
+  }
+  
+  .gradient-nature {
+    background: var(--gradient-nature);
+  }
+
+  .btn-touch {
+    @apply min-h-[60px] text-lg font-semibold rounded-2xl transition-all duration-300 shadow-lg;
+    @apply hover:scale-105 hover:shadow-xl active:scale-95;
+  }
+
+  .karaoke-text {
+    @apply transition-colors duration-300;
+    display: inline-block;
+    min-width: fit-content;
+  }
+
+  .karaoke-highlight {
+    @apply text-accent font-bold;
+    background: linear-gradient(120deg, rgba(26, 95, 58, 0.1) 0%, rgba(26, 95, 58, 0.2) 100%);
+    padding: 2px 4px;
+    border-radius: 4px;
+    transform: none !important;
+    scale: 1 !important;
+  }
+
+  /* On-Screen Keyboard Styling */
+  .touch-keyboard {
+    @apply rounded-xl overflow-hidden shadow-medium;
+  }
+
+  .touch-keyboard .hg-button {
+    @apply h-14 text-lg font-semibold bg-card text-foreground border border-border rounded-lg;
+    @apply hover:bg-accent hover:text-accent-foreground transition-colors;
+    @apply active:scale-95;
+  }
+
+  .touch-keyboard .hg-button-space {
+    @apply min-w-[200px];
+  }
+
+  .touch-keyboard .hg-button-enter {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+
+  .touch-keyboard .hg-button-shift {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  .touch-keyboard .hg-button-shift-active {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+
+  .touch-keyboard .hg-row {
+    @apply gap-2 mb-2;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
